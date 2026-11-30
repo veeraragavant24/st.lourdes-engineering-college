@@ -9,14 +9,7 @@ const principal = {
 };
 
 const academicDetails = [
-  {
-    icon: "🎓",
-    title: "Qualifications",
-    items: [
-      "B.E., M.E., M.S (Engg). AMIE., MISTE., Ph.D. ",
-      
-    ],
-  },
+  
   {
     icon: "▣",
     title: "Professional Experience",
@@ -51,12 +44,7 @@ const focusDetails = [
     description:
       "To develop competent, innovative and ethical engineers through quality education, practical learning, research and industry exposure.",
   },
-  {
-    icon: "♟",
-    title: "Commitment",
-    description:
-      "Empowering students to solve real-world challenges through engineering, technology and responsible innovation.",
-  },
+  
 ];
 
 export default function Principal() {
@@ -741,7 +729,8 @@ export default function Principal() {
           </h1>
 
           <p className="principal-qualifications">
-            Academic Leadership · Research · Innovation
+             B.E., M.E., M.S (Engg). AMIE., MISTE., Ph.D. <br />
+             Academic Leadership · Research · Innovation
           </p>
 
           <p className="principal-role">
@@ -770,20 +759,27 @@ export default function Principal() {
 
           <div className="principal-heading-underline" />
 
-          <p>
-           Welcome to St. Lourdes Engineering College, a centre of excellence committed to academic quality, innovation, and holistic student development.
-          </p>
+     <p className="text-justify">
+  Welcome to St. Lourdes Engineering College, a centre of excellence committed to academic quality, innovation, and holistic student development.
+</p>
 
-          <p>
-           With over two decades of experience in engineering education, research, and academic leadership, I firmly believe that technical education must go beyond classroom learning. Our focus is on nurturing competent engineers who are industry-ready, socially responsible, and capable of lifelong learning in a rapidly evolving technological world.
-          </p>
-          The institution places strong emphasis on outcome-based education, quality teaching–learning practices, industry collaboration, research culture, and entrepreneurship development. We strive to provide students with ample opportunities for hands-on learning, internships, innovation, and skill enhancement, ensuring they are well prepared for professional careers as well as higher studies.Our faculty members are dedicated educators and researchers who continuously update their knowledge to meet global standards. Through a structured academic system, robust placement training, and close industry interaction, we aim to empower our students to achieve their full potential.
-           <p>
-           I invite students, parents, faculty, alumni, and industry partners to join us in our mission to create a vibrant academic ecosystem that contributes meaningfully to society and the nation.
-          </p>
-          <p><b>Together, let us strive for excellence in engineering education and innovation.</b>
+<p className="text-justify">
+  With over two decades of experience in engineering education, research, and academic leadership, I firmly believe that technical education must go beyond classroom learning. Our focus is on nurturing competent engineers who are industry-ready, socially responsible, and capable of lifelong learning in a rapidly evolving technological world.
+</p>
 
-          </p>
+<p className="text-justify">
+  The institution places strong emphasis on outcome-based education, quality teaching–learning practices, industry collaboration, research culture, and entrepreneurship development. We strive to provide students with ample opportunities for hands-on learning, internships, innovation, and skill enhancement, ensuring they are well prepared for professional careers as well as higher studies. Our faculty members are dedicated educators and researchers who continuously update their knowledge to meet global standards. Through a structured academic system, robust placement training, and close industry interaction, we aim to empower our students to achieve their full potential.
+</p>
+
+<p className="text-justify">
+  I invite students, parents, faculty, alumni, and industry partners to join us in our mission to create a vibrant academic ecosystem that contributes meaningfully to society and the nation.
+</p>
+
+<p className="text-justify">
+  <b>Together, let us strive for excellence in engineering education and innovation.</b>
+</p>
+
+         
         </section>
 
         {/* ACADEMIC PROFILE */}

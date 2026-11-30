@@ -304,7 +304,11 @@ function AdmissionStyles() {
         color: #000000;
         font-size: 14px;
         line-height: 1.625;
+
       }
+        .step-text {
+  text-align: justify;
+}
 
       /* ================= ELIGIBILITY ================= */
 
@@ -651,6 +655,9 @@ function AdmissionStyles() {
           transform: none;
         }
       }
+        .step-text {
+  text-align: justify;
+}
     `}</style>
   );
 }

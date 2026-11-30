@@ -806,6 +806,7 @@ function DepartmentStyles() {
   color: rgba(255,255,255,.90);
   font-size: 15px;
   line-height: 1.9;
+    text-align: justify;
 }
 
       .dept-featured-image {
@@ -938,6 +939,7 @@ function DepartmentStyles() {
  color: #000000;   
   font-size: 15px;
   line-height: 1.9;
+   text-align: justify;
 }
 
       .dept-check-list {

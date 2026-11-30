@@ -396,6 +396,7 @@ const aboutCss = `
     font-size: 0.875rem;
     line-height: 1.625;
     color: #ffffff;
+    text-align: justify;
   }
 
   /* ---------- CTA ---------- */
@@ -485,6 +486,13 @@ const aboutCss = `
       transition: none;
     }
   }
+    .ab-text {
+  text-align: justify;
+}
+
+.ab-text-tight {
+  text-align: justify;
+}
 `;
 
 export default function About() {
