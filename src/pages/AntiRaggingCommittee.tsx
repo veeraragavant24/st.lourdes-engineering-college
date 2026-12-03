@@ -490,6 +490,7 @@ export default function AntiRaggingCommittee() {
           line-height: 1.7;
           color: #f8eaf0;
           margin-bottom: 22px;
+          
         }
 
         .ar-policy-badge {
@@ -581,6 +582,8 @@ export default function AntiRaggingCommittee() {
           line-height: 1.85;
          color: #000000;
           margin: 0;
+          text-align: justify;
+  hyphens: auto;
         }
 
         .ar-feature-grid {

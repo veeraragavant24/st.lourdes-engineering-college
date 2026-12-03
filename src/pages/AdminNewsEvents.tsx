@@ -493,24 +493,28 @@ await deleteNewsEvent(String(item.id));
       <div className="flex min-h-screen">
 
         {/* SIDEBAR */}
-        <aside className="hidden w-[260px] shrink-0 flex-col bg-gradient-to-b from-[#70152f] to-[#430b1d] text-white lg:flex">
+       <aside className="hidden w-[260px] shrink-0 flex-col bg-gradient-to-b from-[#70152f] to-[#430b1d] text-white lg:flex">
 
-          <div className="border-b border-white/10 px-6 py-7">
-            <div className="flex items-center gap-3">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#e8c56c] bg-[#d8b45c]">
-                <GraduationCap size={29} className="text-[#70152f]" />
-              </div>
+  <div className="border-b border-white/10 px-6 py-7">
+    <div className="flex items-center gap-3">
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#e8c56c] bg-white">
+        <img
+          src="/logos/logo.png"
+          alt="ST. Lourdes Engineering College logo"
+          className="h-full w-full object-contain p-1"
+        />
+      </div>
 
-              <div>
-                <h2 className="font-serif text-lg font-bold">
-                  ST. Lourdes
-                </h2>
-                <p className="text-[10px] font-bold tracking-widest text-[#e8c56c]">
-                  ENGINEERING COLLEGE
-                </p>
-              </div>
-            </div>
-          </div>
+      <div>
+        <h2 className="font-serif text-lg font-bold">
+          ST. Lourdes
+        </h2>
+        <p className="text-[10px] font-bold tracking-widest text-[#e8c56c]">
+          ENGINEERING COLLEGE
+        </p>
+      </div>
+    </div>
+  </div>
 
           <div className="flex-1 px-4 py-8">
             <p className="mb-4 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">

@@ -1523,6 +1523,11 @@ function AcademicsStyles() {
           transform: none !important;
         }
       }
+        .programme-content p,
+.programme-content li {
+  text-align: justify;
+  hyphens: auto;
+}
     `}</style>
   );
 }

@@ -587,6 +587,8 @@ useEffect(() => {
           font-size: 15px;
           line-height: 1.9;
           color: #000000;
+          text-align: justify;
+  hyphens: auto;
         }
 
         .wec-about-highlight {

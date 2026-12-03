@@ -347,38 +347,46 @@ function PlacementDetailsSection() {
             About Placement &amp; Training Cell
           </h2>
 
-          <div className="placement-heading-line" />
+      <div className="placement-heading-line" />
 
-          <p className="mx-auto mt-5 max-w-3xl text-sm leading-7 text-black sm:text-base">
-            {aboutIntro}
-          </p>
-        </div>
+<p className="mx-auto mt-5 max-w-3xl  text-sm leading-7 text-black sm:text-base">
+  {aboutIntro}
+</p>
+</div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <DetailCard icon={BriefcaseBusiness} title="Why SLEC" direction="left">
-            <DetailList items={aboutPoints} />
-          </DetailCard>
+<div className="grid gap-6 lg:grid-cols-2">
+  <DetailCard icon={BriefcaseBusiness} title="Why SLEC" direction="left">
+    <div className="text-justify [&_*]:!text-black [&_p]:!text-justify [&_li]:!text-justify">
+      <DetailList items={aboutPoints} />
+    </div>
+  </DetailCard>
 
-          <DetailCard icon={GraduationCap} title="Internship" direction="right">
-            <DetailList items={internshipPoints} />
-          </DetailCard>
-        </div>
+  <DetailCard icon={GraduationCap} title="Internship" direction="right">
+    <div className="text-justify [&_*]:!text-black [&_p]:!text-justify [&_li]:!text-justify">
+      <DetailList items={internshipPoints} />
+    </div>
+  </DetailCard>
+</div>
 
-        <div className="mt-6">
-          <DetailCard icon={CalendarDays} title="Training & Placements" direction="up">
-            <div className="placement-paragraphs">
-              {trainingParagraphs.map((text) => (
-                <p key={text.slice(0, 30)}>{text}</p>
-              ))}
-            </div>
-          </DetailCard>
-        </div>
+<div className="mt-6">
+  <DetailCard icon={CalendarDays} title="Training & Placements" direction="up">
+    <div className="text-justify [&_*]:!text-black [&_p]:!text-justify">
+      <div className="placement-paragraphs">
+        {trainingParagraphs.map((text) => (
+          <p key={text.slice(0, 30)}>{text}</p>
+        ))}
+      </div>
+    </div>
+  </DetailCard>
+</div>
 
-        <div className="mt-6">
-          <DetailCard icon={Lightbulb} title="Activities of the Department" direction="up">
-            <DetailList items={activities} />
-          </DetailCard>
-        </div>
+<div className="mt-6">
+  <DetailCard icon={Lightbulb} title="Activities of the Department" direction="up">
+    <div className="text-justify [&_*]:!text-black [&_p]:!text-justify [&_li]:!text-justify">
+      <DetailList items={activities} />
+    </div>
+  </DetailCard>
+</div>
 
         <div className="placement-programmes" data-reveal="up">
           <div className="placement-detail-heading">

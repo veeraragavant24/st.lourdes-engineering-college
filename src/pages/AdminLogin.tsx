@@ -13,6 +13,7 @@ import {
   CalendarDays,
 } from 'lucide-react';
 
+
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:5013'
 ).replace(/\/$/, '');
@@ -105,37 +106,37 @@ export default function AdminLogin() {
       {/* LEFT BRANDING PANEL */}
       <section className="relative hidden min-h-screen overflow-hidden bg-[#70152f] lg:flex">
         <img
-          src="https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg?auto=compress&cs=tinysrgb&w=1600"
+          src="/hero/campus4.png"
           alt="College campus"
           className="absolute inset-0 h-full w-full object-cover opacity-20"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-br from-[#4b0b20]/95 via-[#70152f]/90 to-[#3c091a]/95" />
-
         <div className="relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
 
-          <Link to="/" className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#d8b45c] bg-[#d8b45c] shadow-lg">
-              <GraduationCap size={34} className="text-[#70152f]" />
-            </div>
+  <Link to="/" className="mt-10 flex items-center gap-4">
+<div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-[#d8b45c] bg-white shadow-lg">      <img
+        src="/logos/logo.png"
+        alt="ST. Lourdes Engineering College logo"
+        className="h-full w-full object-contain p-1"
+      />
+    </div>
 
-            <div>
-              <h2 className="font-serif text-2xl font-bold text-white">
-                ST. Lourdes
-              </h2>
-              <p className="text-sm font-bold tracking-[0.18em] text-[#e8c56c]">
-                ENGINEERING COLLEGE
-              </p>
-            </div>
-          </Link>
-
+    <div>
+      <h2 className="font-serif text-4xl font-bold text-white">
+        ST. Lourdes
+      </h2>
+      <p className="text-lg font-bold tracking-[0.18em] text-[#e8c56c]">
+        ENGINEERING COLLEGE
+      </p>
+    </div>
+  </Link>
           <div className="max-w-xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d8b45c]/40 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#f2d58b]">
               <ShieldCheck size={15} />
               Authorized Administration
             </div>
 
-            <h1 className="font-serif text-5xl font-bold leading-tight text-white xl:text-6xl">
+            <h1 className="font-serif text-4xl font-bold leading-tight text-white xl:text-4xl">
               College
               <br />
               <span className="text-[#e8c56c]">Administration</span>
