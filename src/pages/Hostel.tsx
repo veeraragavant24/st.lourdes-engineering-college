@@ -249,6 +249,7 @@ function HostelStyles() {
         color: #E9D9DA;
         font-size: 16px;
         line-height: 1.9;
+        text-align: justify;
       }
 
       .hst-hero-actions {
@@ -426,7 +427,8 @@ function HostelStyles() {
         margin-top: 15px;
         color: var(--muted);
         font-size: 14px;
-        line-height: 1.9;
+        line-height: 1.7;
+        text-align: justify;
       }
 
       .hst-facility-list {

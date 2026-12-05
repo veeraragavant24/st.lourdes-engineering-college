@@ -1651,16 +1651,14 @@ export default function Departments() {
                   {featured.description}
                 </p>
 
-                <a
-                  href={featured.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dept-button dept-button-gold"
-                >
-                  Explore Department
-                  <ArrowRight aria-hidden="true" />
-                </a>
-
+<a
+  href="/academics"
+  className="dept-button dept-button-gold"
+  onClick={(e) => e.stopPropagation()}
+>
+  Explore Academic Program
+  <ArrowRight aria-hidden="true" />
+</a>
               </div>
 
               <div className="dept-featured-image">

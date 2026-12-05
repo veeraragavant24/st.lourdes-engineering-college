@@ -458,7 +458,7 @@ export default function Facility() {
                           {f.title}
                         </h3>
 
-                        <p className="mt-1.5 text-sm leading-relaxed text-black">
+                        <p className="mt-1.5 text-sm leading-relaxed  text-black text-justify">
                           {f.text}
                         </p>
                       </div>
@@ -556,13 +556,13 @@ export default function Facility() {
 
                   <div className="mt-4 space-y-3">
                     {current.paragraphs.map((p) => (
-                      <p key={p} className="text-sm leading-relaxed text-black">
+                      <p key={p} className="text-sm leading-relaxed text-black text-justify">
                         {p}
                       </p>
                     ))}
                   </div>
 
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-5 space-y-2.5 sm:text-black text-justify">
                     {current.highlights.map((h, i) => (
                       <li
                         key={h}

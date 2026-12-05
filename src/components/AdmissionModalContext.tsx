@@ -25,9 +25,15 @@ export function AdmissionModalProvider({
   const [isOpen, setIsOpen] = useState(false);
 
   // Automatically open Admission Popup when website loads
-  useEffect(() => {
-    setIsOpen(true);
-  }, []);
+ useEffect(() => {
+  try {
+    if (sessionStorage.getItem('admissionPopupShown')) return;
+    sessionStorage.setItem('admissionPopupShown', 'true');
+  } catch {
+    // storage unavailable, still show the popup once
+  }
+  setIsOpen(true);
+}, []);
 
   const openModal = useCallback(() => setIsOpen(true), []);
   const closeModal = useCallback(() => setIsOpen(false), []);

@@ -112,7 +112,9 @@ export default function CampusHighlights() {
         {/* Content */}
         <div className="relative z-0 flex flex-1 flex-col p-6 pt-10">
           <h3 className="font-serif text-xl font-bold text-maroon-700">{h.title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-black">{h.description}</p>
+          <p className="mt-3 text-sm leading-relaxed text-black text-justify">
+  {h.description}
+</p>
           <ul className="mt-4 space-y-2">
             {h.features.map((f) => (
               <li key={f} className="flex items-start gap-2 text-sm text-black">

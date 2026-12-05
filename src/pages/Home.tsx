@@ -351,6 +351,7 @@ export default function Home() {
   color: #000000;
   font-size: 15px;
   line-height: 1.9;
+  
 }
 
         /* =========================================
@@ -459,6 +460,7 @@ export default function Home() {
           color: #f7edee;
           font-size: 14px;
           line-height: 1.9;
+          text-align: justify;
         }
 
         .home-flip-hint {
