@@ -12,6 +12,7 @@ import {
   ClipboardList,
   FileSearch,
 } from "lucide-react";
+import { documents } from "@/data/documents";
 
 type DocumentItem = {
   name: string;
@@ -168,14 +169,111 @@ const categories: Category[] = [
  * "increase-1": "/documents/aicte/resolution-of-trust.pdf"
  */
 const documentFiles: Record<string, string> = {
-  // Add real PDF paths here after placing files in public/documents/aicte/.
-  // Example:
-  // "increase-1": "/documents/aicte/resolution-of-trust.pdf",
-  // "increase-2": "/documents/aicte/portal-generated-affidavit.pdf",
-  // "desirable-1": "/documents/aicte/government-schemes.pdf",
-  // "essential-1": "/documents/aicte/online-grievance-mechanism.pdf",
-};
+  // Increase In Intake or New Course
+  "increase-1": "/aicte documents/Increase In Intake or New Course/01-Resolution-of-the-Trust.pdf",
+  "increase-2": "/aicte documents/Increase In Intake or New Course/02-Portal-generated-Affidavit.pdf",
+  "increase-3": "/aicte documents/Increase In Intake or New Course/03-NOC-from-affiliating-University.pdf",
+  "increase-4": "/aicte documents/Increase In Intake or New Course/04-NBA-accreditation-lettersNAAC-letterApplicable-for-Category-I-II-University.pdf",
+  "increase-5": "/aicte documents/Increase In Intake or New Course/05-River-Canals-Rail-TracksHighways-High-Tension-line-or-any-other-such-entity-passing-through-the-Site-Khasra-Plan.pdf",
+  "increase-6": "/aicte documents/Increase In Intake or New Course/06-Any-other-Institution-AICTE-approvednon-approved-are-being-runproposed-to-be-run-in-the-same-patch-of-land-shown-for-the-present-institution.pdf",
+  "increase-7": "/aicte documents/Increase In Intake or New Course/07-Any-other-programmes-such-as-BBABCAB.Sc_.-M.Sc_.-etc.-are-being-runsharing-in-the-premises.pdf",
+  "increase-8": "/aicte documents/Increase In Intake or New Course/08-Dead-Stock-Register-Lab-equipment-first-year.pdf",
+  "increase-9": "/aicte documents/Increase In Intake or New Course/09-Dead-Stock-Register.pdf",
+  "increase-10": "/aicte documents/Increase In Intake or New Course/Stock-register-office.pdf",
+  "increase-11": "/aicte documents/Increase In Intake or New Course/11-Proof-of-Internet-Bandwidth.pdf",
+  "increase-12": "/aicte documents/Increase In Intake or New Course/12-Fire-Safety-Certificate-issued-by-Competent-Authority.pdf",
+  "increase-13": "/aicte documents/Increase In Intake or New Course/13-List-giving-titles-of-books-and-volumes-purchased-for-Library.pdf",
+  "increase-14": "/aicte documents/Increase In Intake or New Course/14-Copy-of-Invoice-Cash-Memo-for-equipments-and-Library-Books.pdf",
+  "increase-15": "/aicte documents/Increase In Intake or New Course/15-List-of-National-Journals-Subscribed-Signed.pdf",
+  "increase-16": "/aicte documents/Increase In Intake or New Course/16-Details-of-International-Journals-Subscribed.pdf",
+  "increase-17": "/aicte documents/Increase In Intake or New Course/17-Sanction-of-electrical-load-by-electric-supply-provider-company.pdf",
+  "increase-18": "/aicte documents/Increase In Intake or New Course/18-Certificate-by-architect.pdf",
+  "increase-19": "/aicte documents/Increase In Intake or New Course/19-Proof-of-telephone-Mobile-connections.pdf",
+  "increase-20": "/aicte documents/Increase In Intake or New Course/TDS.pdf",
+  "increase-21": "/aicte documents/Increase In Intake or New Course/21-Proof-about-medical-facility-and-counseling-arrangements.pdf",
+  "increase-22": "/aicte documents/Increase In Intake or New Course/22-List-of-Institutions-run-by-trust-signed.pdf",
+  "increase-23": "/aicte documents/Increase In Intake or New Course/23-General-insurance-for-assets-with-policy-number.pdf",
+  "increase-24": "/aicte documents/Increase In Intake or New Course/24-Details-of-reprographic-facilities-Signed.pdf",
+  "increase-25": "/aicte documents/Increase In Intake or New Course/25-Occupancy-Completion-Structural-Stability-Certificate.pdf",
+  "increase-26": "/aicte documents/Increase In Intake or New Course/26-Barrier-free-Built-environment-relevant-for-1st-year.pdf",
 
+  // Desirable Documents
+  "desirable-1": "/aicte documents/DESIRABLES DOCUMENTS/01-Implementation-of-the-Schemes-Announced-by-Government-of-India.pdf",
+  "desirable-2": "/aicte documents/DESIRABLES DOCUMENTS/02-Offering-of-Skill-Development-Courses-Approved-by-the-Council.pdf",
+  "desirable-3": "/aicte documents/DESIRABLES DOCUMENTS/03-Fabrication-Facility-LaboratoryFABLAB-Tinkering-LaboratoryInnovation-Laboratory.pdf",
+  "desirable-4": "/aicte documents/DESIRABLES DOCUMENTS/04-Installation-of-Grid-Connected-Solar-RooftopsPower-Systems.pdf",
+  "desirable-5": "/aicte documents/DESIRABLES DOCUMENTS/05-Public-Announcement-System.pdf",
+  "desirable-6": "/aicte documents/DESIRABLES DOCUMENTS/06-ERP-Software.pdf",
+  "desirable-7": "/aicte documents/DESIRABLES DOCUMENTS/07-Efforts-to-encourage-Final-Year-Students-to-appear-GATE-examination.pdf",
+  "desirable-8": "/aicte documents/DESIRABLES DOCUMENTS/08-Efforts-to-encourage-students-to-participate-in-NationalInternational-competition-like-SIH-IDEATHON-etc.pdf",
+  "desirable-9": "/aicte documents/DESIRABLES DOCUMENTS/09-Efforts-to-encourage-students-to-take-up-internship-and-project-work-in-Indian-Knowledge-System-related-AreasTopicsDisaster-Management.pdf",
+  "desirable-10": "/aicte documents/DESIRABLES DOCUMENTS/10-Transport-Facility.pdf",
+  "desirable-11": "/aicte documents/DESIRABLES DOCUMENTS/11-Post-BankingATM.pdf",
+  "desirable-12": "/aicte documents/DESIRABLES DOCUMENTS/12-Projectors-in-Classrooms.pdf",
+  "desirable-13": "/aicte documents/DESIRABLES DOCUMENTS/13-Auditorium.pdf",
+   "desirable-14": "/aicte documents/DESIRABLES DOCUMENTS/14-Staff-Quarters.pdf",
+  "desirable-15": "/aicte documents/DESIRABLES DOCUMENTS/15-Display-of-Courses.pdf",
+  "desirable-16": "/aicte documents/DESIRABLES DOCUMENTS/16-General-Insurance.pdf",
+  "desirable-17": "/aicte documents/DESIRABLES DOCUMENTS/17-Intellectual-Property-Right-Cell.pdf",
+  "desirable-18": "/aicte documents/DESIRABLES DOCUMENTS/18-Implementation-of-Unnat-Bharat-AbhiyanSaansad-Adarsh-Gram-Yojana-SAGY (1).pdf",
+  "desirable-19": "/aicte documents/DESIRABLES DOCUMENTS/19-Implementation-of-Startup-Policy.pdf",
+  "desirable-20": "/aicte documents/DESIRABLES DOCUMENTS/20-Innovation-CellClub.pdf",
+  "desirable-21": "/aicte documents/DESIRABLES DOCUMENTS/21-Media-Cell.pdf",
+  "desirable-22": "/aicte documents/DESIRABLES DOCUMENTS/22-Participation-in-the-NIRF.pdf",
+  "desirable-23": "/aicte documents/DESIRABLES DOCUMENTS/23-Measures-for-Cybersecurity (1).pdf",
+  "desirable-24": "/aicte documents/DESIRABLES DOCUMENTS/24-Availability-of-Quality-Sanitary-Napkins-through-Sanitary-Napkin-Vending-Machines-and-ensuring-Safe-and-Environment-friendly-disposal-of-used-Sanitary-Napkin.pdf",
+  "desirable-25": "/aicte documents/DESIRABLES DOCUMENTS/25-Rain-Water-Harvesting.pdf",
+  "desirable-26": "/aicte documents/DESIRABLES DOCUMENTS/26-Implementation-of-Skill-India-Mission.pdf",
+  "desirable-27": "/aicte documents/DESIRABLES DOCUMENTS/27-Implementation-of-Examination-Reforms.pdf",
+  "desirable-28": "/aicte documents/DESIRABLES DOCUMENTS/28-Provision-to-watch-MOOCS-Courses-through-Swayam.pdf",
+  "desirable-29": "/aicte documents/DESIRABLES DOCUMENTS/29-Implementation-of-Student-Induction-Programme.pdf",
+  "desirable-30": "/aicte documents/DESIRABLES DOCUMENTS/30-Facilitate-teachers-for-undergoing-Pedagogical-training-through-NITTT-Guidelines.pdf",
+ 
+
+  
+
+  // Essential Documents
+  "essential-1": "/aicte documents/ESSENTIALS DOCUMENTS/01-ONLINE-GRIEVANCE-REDRESSAL-signed.pdf",
+  "essential-2": "/aicte documents/ESSENTIALS DOCUMENTS/02-Establishment-of-Anti-Ragging-Committee.pdf",
+    "essential-3": "/aicte documents/ESSENTIALS DOCUMENTS/03-Establishment-of-Grievance-Redressal-Committee-in-the-Institution-andor-Appointment-of-OMBUDSMAN-by-the-University.pdf",
+  "essential-4": "/aicte documents/ESSENTIALS DOCUMENTS/04-Establishment-of-Internal-Committee-IC.pdf",
+    "essential-5": "/aicte documents/ESSENTIALS DOCUMENTS/05-Establishment-of-Committee-For-SCST.pdf",
+  "essential-6": "/aicte documents/ESSENTIALS DOCUMENTS/06-Internal-Quality-Assurance-Cell.pdf",
+    "essential-7": "/aicte documents/ESSENTIALS DOCUMENTS/07-Barrier-free-Environment.pdf",
+  "essential-8": "/aicte documents/ESSENTIALS DOCUMENTS/08-Fire-and-Safety-Certificate.pdf",
+    "essential-9": "/aicte documents/ESSENTIALS DOCUMENTS/09-Implementation-of-Teacher-Training-Policy.pdf",
+  "essential-10 ": "/aicte documents/ESSENTIALS DOCUMENTS/10-Atleast-5-MoUs-with-Industries.pdf",
+    "essential-11": "/aicte documents/ESSENTIALS DOCUMENTS/11-Compliance-of-the-Academic-Bank-of-Credit-ABC-as-per-MoE-directives.pdf",
+  "essential-12": "/aicte documents/ESSENTIALS DOCUMENTS/12-Whether-the-Institution-has-Implemented-Safety-and-Security-measures-in-the-Campus.pdf",
+    "essential-13": "/aicte documents/ESSENTIALS DOCUMENTS/13-Implementing-Food-Safety-and-Standard-Act-2006-in-the-Institution.pdf",
+  "essential-14": "/aicte documents/ESSENTIALS DOCUMENTS/14-Digital-Payment-for-all-Financial-Transactions-as-per-MHRD-Directives.pdf",
+    "essential-15": "/aicte documents/ESSENTIALS DOCUMENTS/15-Display-of-information-submitted-to-AICTEsigned.pdf",
+  "essential-16": "/aicte documents/ESSENTIALS DOCUMENTS/16-Potable-Water-Supply.pdf",
+    "essential-17": "/aicte documents/ESSENTIALS DOCUMENTS/17-Electrical-Grid-Power-Supply-Connection.pdf",
+  "essential-18": "/aicte documents/ESSENTIALS DOCUMENTS/18-Backup-Electric-Supply.pdf",  
+  "essential-19": "/aicte documents/ESSENTIALS DOCUMENTS/19-Sports-Facilities.pdf",
+  "essential-20": "/aicte documents/ESSENTIALS DOCUMENTS/20-Waste-Management-and-environment-improvement-measures.pdf",
+    "essential-21": "/aicte documents/ESSENTIALS DOCUMENTS/21-Sewage-Disposal-System.pdf",
+  "essential-22": "/aicte documents/ESSENTIALS DOCUMENTS/22-Display-Board-within-the-premises-as-well-as-in-the-Website-of-the-Institution-Indicating-the-Feedback-Facility-of-Students-and-Faculty-Available-in-the-AICTE.pdf",
+    "essential-23": "/aicte documents/ESSENTIALS DOCUMENTS/23-FIRST-AID-MEDICAL-COUNSELING-FACILITIES-signed.pdf",
+  "essential-24": "/aicte documents/ESSENTIALS DOCUMENTS/24-Insurance-for-Students.pdf",
+    "essential-25": "/aicte documents/ESSENTIALS DOCUMENTS/25-Group-Accident-Policy-to-be-provided-for-the-Employees.pdf",
+  "essential-26": "/aicte documents/ESSENTIALS DOCUMENTS/26-ALL-WEATHER-APPROACH-signed.pdf",
+    "essential-27": "/aicte documents/ESSENTIALS DOCUMENTS/27-Institution-Industry-Cell.pdf",
+  "essential-28": "/aicte documents/ESSENTIALS DOCUMENTS/28-Copies-of-AICTE-ApprovalsLOA-and-EOA-of-subsequent-yearsobtained-since-Inception-of-Institution-till-date-shall-be-placed-in-the-Website-of-the-Institution-Si.pdf",
+    "essential-29": "/aicte documents/ESSENTIALS DOCUMENTS/29-Appointment-of-Student-Counselor.pdf",
+  "essential-30": "/aicte documents/ESSENTIALS DOCUMENTS/30-Vehicle-Parking.pdf",
+    "essential-31": "/aicte documents/ESSENTIALS DOCUMENTS/31-NOTICE-BOARD-signed.pdf",
+  "essential-32": "/aicte documents/ESSENTIALS DOCUMENTS/32-Display-of-Courses-and-Approved-Intake-in-the-Institution-at-the-entrance-of-the-Institution.pdf",
+    "essential-33": "/aicte documents/ESSENTIALS DOCUMENTS/33-Establishment-of-platform-or-hiring-counsellors-for-seeking-help-and-guidance-w.r.t-psychological-counselling-related-to-Mental-Health-for-Students-faculty-an.pdf",
+  "essential-34": "/aicte documents/ESSENTIALS DOCUMENTS/34-Implementation-of-mandatory-Internship-Policy-for-Students.pdf",
+    "essential-35": "/aicte documents/ESSENTIALS DOCUMENTS/35-Implementation-of-mandatory-Internship-Policy-for-Students.pdf",
+  "essential-36": "/aicte documents/ESSENTIALS DOCUMENTS/36-Establishment-of-24x7-women-helpline-number-and-a-security-system-in-the-campus-for-providing-safety-to-students-and-female-faculty-and-non-teaching-faculty.pdf",
+    "essential-37": "/aicte documents/ESSENTIALS DOCUMENTS/37-As-per-NEP-every-Institution-shall-have-inbuilt-mechanism-for-Social-and-Emotional-Learning-A-crucial-component-of-Education.pdf",
+  "essential-38": "/aicte documents/ESSENTIALS DOCUMENTS/38-The-electives-mandatorily-through-SWAYAM-MOOCS-Platform.pdf",
+  "essential-39": "/aicte documents/ESSENTIALS DOCUMENTS/39-Language-Laboratory-for-institutions-having-Diploma-and-Degree-Programs.pdf",
+  "essential-40": "/aicte documents/ESSENTIALS DOCUMENTS/40-The-AICTE-approved-institutions-shall-evolve-a-mechanism-for-earning-credits-through-aE˜SkillingaE™-based-courses-offered-by-Skill-India-Ministry-of-Skill-Dev.pdf",
+};
 const ITEMS_PER_PAGE = 10;
 
 export default function AicteDocuments() {

@@ -525,6 +525,7 @@ export default function Management() {
   margin: 0 0 8px;
   color: #fff3d9;
   font-size: 15px;
+  
 }
 
 /* Close button */
@@ -596,6 +597,7 @@ export default function Management() {
           color: #f0e5e5;
           font-size: 13px;
           line-height: 1.9;
+          text-align: justify;         
         }
 
         .lm-modal-content h4 {
