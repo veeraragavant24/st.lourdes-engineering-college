@@ -139,6 +139,7 @@ function AppLayout() {
 <Route path="/hosteladmin" element={<HostelAdmin />} />
 <Route path="/facilities" element={<Facility />} />
       <Route path="/library" element={<Library />} />
+      <Route path="/newsevents" element={<NewsEvents />} />
 
         </Routes>
       </main>
