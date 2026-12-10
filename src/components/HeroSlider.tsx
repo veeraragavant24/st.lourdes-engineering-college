@@ -1,8 +1,6 @@
-
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
-import { heroSlides, siteConfig } from '@/data/siteConfig';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { heroSlides, heroContent, siteConfig } from '@/data/siteConfig';
 
 const AUTO_PLAY_MS = 6000;
 
@@ -48,7 +46,8 @@ function HeroStyles() {
         opacity: 1;
       }
 
-      .hero-slide img {
+      .hero-slide img,
+      .hero-slide video {
         display: block;
         width: 100%;
         height: 100%;
@@ -76,28 +75,8 @@ function HeroStyles() {
           rgba(var(--hero-maroon-900), .2)
         );
       }
-        .hero-slide video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
-      /* ================= DECORATIVE ACCENT ================= */
-
-      .hero-accent {
-        display: none;
-        position: absolute;
-        left: 0;
-        top: 50%;
-        width: 96px;
-        height: 4px;
-        transform: translateY(-50%);
-        background: var(--hero-gold);
-        pointer-events: none;
-      }
-
-      /* ================= CONTENT ================= */
+      /* ================= CONTENT (FIXED TEXT) ================= */
 
       .hero-content {
         position: relative;
@@ -116,14 +95,6 @@ function HeroStyles() {
 
       .hero-text {
         max-width: 42rem;
-      }
-
-      .hero-text-slide {
-        display: none;
-      }
-
-      .hero-text-slide.is-active {
-        display: block;
       }
 
       .hero-eyebrow {
@@ -152,57 +123,6 @@ function HeroStyles() {
         color: rgba(251, 249, 245, .8);
         font-size: 16px;
         line-height: 1.625;
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 16px;
-        margin-top: 32px;
-      }
-
-      /* ================= BUTTONS ================= */
-
-      .hero-btn-gold,
-      .hero-btn-outline {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 12px 24px;
-        border-radius: 6px;
-        font-size: 14px;
-        font-weight: 700;
-        text-decoration: none;
-        transition: all 250ms ease;
-      }
-
-      .hero-btn-gold {
-        border: 1px solid var(--hero-gold);
-        background: var(--hero-gold);
-        color: #4A1022;
-      }
-
-      .hero-btn-gold:hover {
-        border-color: #fff;
-        background: #fff;
-      }
-
-      .hero-btn-outline {
-        border: 1px solid var(--hero-gold);
-        background: transparent;
-        color: var(--hero-gold);
-      }
-
-      .hero-btn-outline:hover {
-        background: var(--hero-gold);
-        color: #4A1022;
-      }
-
-      .hero-btn-gold svg {
-        width: 16px;
-        height: 16px;
       }
 
       /* ================= TNEA BADGE ================= */
@@ -514,7 +434,6 @@ function HeroStyles() {
 
       .hero-delay-1 { animation-delay: .1s; }
       .hero-delay-2 { animation-delay: .2s; }
-      .hero-delay-3 { animation-delay: .3s; }
 
       @keyframes heroFadeInUp {
         from {
@@ -545,46 +464,42 @@ function HeroStyles() {
       }
 
       @media (min-width: 1024px) {
-        .hero-accent { display: block; }
         .hero-content-inner { padding-inline: 48px; }
         .hero-title { font-size: 60px; line-height: 1.1; }
       }
 
+      /* ================= MOBILE: SMALLER SLIDER CONTROLS ================= */
 
-/* ================= MOBILE: SMALLER SLIDER CONTROLS ================= */
+      @media (max-width: 767px) {
+        .hero-dots {
+          bottom: 16px;
+          gap: 6px;
+        }
 
-@media (max-width: 767px) {
-  /* pagination dots */
-  .hero-dots {
-    bottom: 16px;
-    gap: 6px;
-  }
+        .hero-dot {
+          width: 6px;
+          height: 6px;
+          min-width: 0;
+          min-height: 0;
+        }
 
-  .hero-dot {
-    width: 6px;
-    height: 6px;
-    min-width: 0;      /* stops global button styles from enlarging them */
-    min-height: 0;
-  }
+        .hero-dot.is-active {
+          width: 18px;
+        }
 
-  .hero-dot.is-active {
-    width: 18px;
-  }
+        .hero-arrow {
+          width: 32px;
+          height: 32px;
+        }
 
-  /* prev / next arrows */
-  .hero-arrow {
-    width: 32px;
-    height: 32px;
-  }
+        .hero-arrow svg {
+          width: 18px;
+          height: 18px;
+        }
 
-  .hero-arrow svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  .hero-arrow-prev { left: 8px; }
-  .hero-arrow-next { right: 8px; }
-}
+        .hero-arrow-prev { left: 8px; }
+        .hero-arrow-next { right: 8px; }
+      }
 
       /* ================= ACCESSIBILITY ================= */
 
@@ -632,16 +547,17 @@ export default function HeroSlider() {
   }, [slideCount]);
 
   // Auto-play: restarts every time the slide changes
- useEffect(() => {
-  if (isPaused || slideCount < 2) return;
+  useEffect(() => {
+    if (isPaused || slideCount < 2) return;
 
-  // Video slides advance when the video finishes.
-  if (heroSlides[current].type === 'video') return;
+    // Video slides advance when the video finishes.
+    if (heroSlides[current].type === 'video') return;
 
-  const timer = window.setTimeout(next, AUTO_PLAY_MS);
+    const timer = window.setTimeout(next, AUTO_PLAY_MS);
 
-  return () => window.clearTimeout(timer);
-}, [current, isPaused, next, slideCount]);
+    return () => window.clearTimeout(timer);
+  }, [current, isPaused, next, slideCount]);
+
   // Pause when browser tab is hidden
   useEffect(() => {
     const onVisibility = () => setIsPaused(document.hidden);
@@ -667,105 +583,56 @@ export default function HeroSlider() {
     >
       <HeroStyles />
 
-    {/* Slides */}
-{heroSlides.map((slide, idx) => (
-  <div
-    key={idx}
-    className={`hero-slide ${idx === current ? 'is-active' : ''}`}
-    aria-hidden={idx !== current}
-  >
-    {slide.type === 'video' ? (
-      <video
-        ref={(el) => {
-          if (el) {
-            if (idx === current) {
-              el.play().catch(() => {});
-            } else {
-              el.pause();
-              el.currentTime = 0;
-            }
-          }
-        }}
-        src={slide.video}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        onEnded={() => {
-          if (idx === current) next();
-        }}
-      />
-    ) : (
-      <img src={slide.image} alt="" loading="eager" />
-    )}
+      {/* Slides (media only) */}
+      {heroSlides.map((slide, idx) => (
+        <div
+          key={idx}
+          className={`hero-slide ${idx === current ? 'is-active' : ''}`}
+          aria-hidden={idx !== current}
+        >
+          {slide.type === 'video' ? (
+            <video
+              ref={(el) => {
+                if (el) {
+                  if (idx === current) {
+                    el.play().catch(() => {});
+                  } else {
+                    el.pause();
+                    el.currentTime = 0;
+                  }
+                }
+              }}
+              src={slide.video}
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              onEnded={() => {
+                if (idx === current) next();
+              }}
+            />
+          ) : (
+            <img src={slide.image} alt="" loading="eager" />
+          )}
 
-    <div className="hero-overlay-side" />
-    <div className="hero-overlay-bottom" />
-  </div>
-))}
+          <div className="hero-overlay-side" />
+          <div className="hero-overlay-bottom" />
+        </div>
+      ))}
 
-      {/* Content */}
+      {/* Content (fixed text) */}
       <div className="hero-content">
         <div className="hero-content-inner">
           <div className="hero-text">
-            {heroSlides.map((slide, idx) => {
-              const active = idx === current;
+            <p className="hero-eyebrow hero-animate">{heroContent.eyebrow}</p>
 
-              return (
-                <div
-                  key={idx}
-                  className={`hero-text-slide ${active ? 'is-active' : ''}`}
-                >
-                  <p className={`hero-eyebrow ${active ? 'hero-animate' : ''}`}>
-                    {slide.eyebrow}
-                  </p>
+            <h1 className="hero-title hero-animate hero-delay-1">
+              {heroContent.title}
+            </h1>
 
-                  <h1
-                    className={`hero-title ${
-                      active ? 'hero-animate hero-delay-1' : ''
-                    }`}
-                  >
-                    {slide.title}
-                  </h1>
-
-                  <p
-                    className={`hero-description ${
-                      active ? 'hero-animate hero-delay-2' : ''
-                    }`}
-                  >
-                    {slide.description}
-                  </p>
-
-                  <div
-                    className={`hero-actions ${
-                      active ? 'hero-animate hero-delay-3' : ''
-                    }`}
-                  >
-                    {/* Explore Program(s) always opens Academics */}
-                    <Link
-                      to={
-                        ['explore program', 'explore programs'].includes(
-                          slide.primaryCta.label.trim().toLowerCase()
-                        )
-                          ? '/academics'
-                          : slide.primaryCta.to
-                      }
-                      className="hero-btn-gold"
-                    >
-                      {slide.primaryCta.label}
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-
-                    <Link
-                      to={slide.secondaryCta.to}
-                      className="hero-btn-outline"
-                    >
-                      {slide.secondaryCta.label}
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
+            <p className="hero-description hero-animate hero-delay-2">
+              {heroContent.description}
+            </p>
           </div>
         </div>
       </div>
@@ -773,9 +640,7 @@ export default function HeroSlider() {
       {/* TNEA Badge */}
       <div className="hero-badge-wrap">
         <div className="hero-badge">
-          <p className="hero-badge-label">
-            TNEA Counselling Code
-          </p>
+          <p className="hero-badge-label">TNEA Counselling Code</p>
 
           <p
             className="hero-badge-code"
@@ -806,7 +671,14 @@ export default function HeroSlider() {
         <ChevronLeft aria-hidden="true" />
       </button>
 
-    
+      <button
+        type="button"
+        onClick={next}
+        className="hero-arrow hero-arrow-next"
+        aria-label="Next slide"
+      >
+        <ChevronRight aria-hidden="true" />
+      </button>
 
       {/* Pagination dots */}
       <div className="hero-dots">

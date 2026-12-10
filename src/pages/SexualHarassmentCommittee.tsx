@@ -810,10 +810,7 @@ export default function SexualHarassmentCommittee() {
               ))}
             </ul>
 
-            <Link to="/contact" className="shrc-contact-button">
-              Contact the Committee
-              <ArrowRight size={15} />
-            </Link>
+            
           </aside>
         </div>
       </main>

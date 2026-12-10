@@ -1,9 +1,9 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Search, GraduationCap, ChevronDown } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 import SearchBar from './SearchBar';
+
 interface NavItem {
   label: string;
   to: string;
@@ -67,18 +67,14 @@ const navItems: NavItem[] = [
     children: [
       { label: 'Admission Process', to: '/admission' },
       { label: 'Eligibility Criteria', to: '/eligibility' },
-     { label: "Scholarships", to: "/scholarships" }
+      { label: 'Scholarships', to: '/scholarships' },
     ],
   },
   { label: 'Academics', to: '/academics' },
   { label: 'Departments', to: '/departments' },
   {
     label: 'Campus Life',
-    to: '/gallery',
-    children: [
-      
-{ label: 'Facilities', to: '/facilities' },
-    ],
+    to: 'facilities',
   },
   { label: 'Placement', to: '/placement' },
   { label: 'Contact Us', to: '/contact' },
@@ -98,10 +94,10 @@ export default function Header({
 
   const location = useLocation();
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const submenuTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Detect the actual background behind the fixed header,
   // including solid colours and CSS gradients.
-   // Detect the actual background behind the fixed header.
   useEffect(() => {
     let frame = 0;
 
@@ -323,20 +319,23 @@ export default function Header({
     };
   }, [mobileOpen]);
 
-  // Clean up the dropdown timer.
+  // Clean up the dropdown timers.
   useEffect(() => {
     return () => {
-      if (closeTimeout.current) {
-        clearTimeout(closeTimeout.current);
-      }
+      if (closeTimeout.current) clearTimeout(closeTimeout.current);
+      if (submenuTimeout.current) clearTimeout(submenuTimeout.current);
     };
   }, []);
 
-  const handleDropdownEnter = (label: string) => {
-    if (closeTimeout.current) {
-      clearTimeout(closeTimeout.current);
-    }
+  /* ---------- Desktop dropdown hover handling ---------- */
 
+  const clearTimers = () => {
+    if (closeTimeout.current) clearTimeout(closeTimeout.current);
+    if (submenuTimeout.current) clearTimeout(submenuTimeout.current);
+  };
+
+  const handleDropdownEnter = (label: string) => {
+    clearTimers();
     setOpenDropdown(label);
   };
 
@@ -344,7 +343,18 @@ export default function Header({
     closeTimeout.current = setTimeout(() => {
       setOpenDropdown(null);
       setOpenDesktopSubmenu(null);
-    }, 150);
+    }, 250);
+  };
+
+  const handleSubmenuEnter = (key: string | null) => {
+    clearTimers();
+    setOpenDesktopSubmenu(key);
+  };
+
+  const handleSubmenuLeave = () => {
+    submenuTimeout.current = setTimeout(() => {
+      setOpenDesktopSubmenu(null);
+    }, 250);
   };
 
   // Header text follows the actual background behind the header.
@@ -402,22 +412,23 @@ export default function Header({
         className="fixed inset-x-0 top-0 z-50 bg-transparent transition-all duration-300"
       >
         <div
-  className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3
+          className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3
     bg-transparent border-none shadow-none
     px-3 py-3
     sm:gap-3 sm:px-5 sm:py-3.5
     lg:px-8 xl:px-10"
->
+        >
           {/* College logo and name */}
           <Link
             to="/"
             className="group flex min-w-0 shrink-0 items-center gap-2 sm:gap-3"
             aria-label={siteConfig.name}
           >
-           <img
-  src="/logos/logo.png"
-  alt="St. Lourdes Engineering College Logo"
-className="h-16 w-16 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20 lg:h-24 lg:w-24"/>
+            <img
+              src="/logos/logo.png"
+              alt="St. Lourdes Engineering College Logo"
+              className="h-16 w-16 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+            />
 
             <div className="flex min-w-0 flex-col">
               <span
@@ -427,35 +438,31 @@ className="h-16 w-16 shrink-0 object-contain transition-transform duration-300 g
               </span>
 
               <span
-className={`whitespace-nowrap font-serif text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 sm:text-xs lg:text-sm sm:tracking-[0.16em] lg:tracking-[0.2em] ${subtitleColor}`}              >
+                className={`whitespace-nowrap font-serif text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 sm:text-xs lg:text-sm sm:tracking-[0.16em] lg:tracking-[0.2em] ${subtitleColor}`}
+              >
                 Engineering College
               </span>
             </div>
           </Link>
 
           {/* Desktop and laptop navigation */}
-          
-<nav
-  className="hidden xl:flex flex-1 min-w-0 items-center justify-between gap-1.5 ml-4"
-  aria-label="Main navigation"
->
-
+          <nav
+            className="hidden xl:flex flex-1 min-w-0 items-center justify-between gap-1.5 ml-4"
+            aria-label="Main navigation"
+          >
             {navItems.map((item) => (
-              
-<div
-  key={item.label}
-  className="relative shrink-0"
-  onMouseEnter={() => handleDropdownEnter(item.label)}
-  onMouseLeave={handleDropdownLeave}
->
-
+              <div
+                key={item.label}
+                className="relative shrink-0"
+                onMouseEnter={() => handleDropdownEnter(item.label)}
+                onMouseLeave={handleDropdownLeave}
+              >
                 {item.children ? (
                   <button
                     type="button"
                     onClick={() => {
-                      setOpenDropdown(
-                        openDropdown === item.label ? null : item.label
-                      );
+                      // Click keeps the menu open (does not toggle it closed)
+                      setOpenDropdown(item.label);
                       setOpenDesktopSubmenu(null);
                     }}
                     aria-expanded={openDropdown === item.label}
@@ -521,28 +528,21 @@ xl:px-1 xl:text-[11px] 2xl:px-1.5 2xl:text-[12px] ${
                             <li
                               key={child.label}
                               className="relative"
-                              onMouseEnter={() => {
-                                if (child.children) {
-                                  if (closeTimeout.current) {
-                                    clearTimeout(closeTimeout.current);
-                                  }
-                                  setOpenDesktopSubmenu(submenuKey);
-                                }
-                              }}
+                              onMouseEnter={() =>
+                                handleSubmenuEnter(
+                                  child.children ? submenuKey : null
+                                )
+                              }
                               onMouseLeave={() => {
-                                if (child.children) {
-                                  setOpenDesktopSubmenu(null);
-                                }
+                                if (child.children) handleSubmenuLeave();
                               }}
                             >
                               {child.children ? (
                                 <button
                                   type="button"
-                                  onClick={() => {
-                                    setOpenDesktopSubmenu(
-                                      submenuOpen ? null : submenuKey
-                                    );
-                                  }}
+                                  onClick={() =>
+                                    setOpenDesktopSubmenu(submenuKey)
+                                  }
                                   aria-expanded={submenuOpen}
                                   className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-sm transition-colors ${
                                     submenuOpen
@@ -627,13 +627,12 @@ xl:px-1 xl:text-[11px] 2xl:px-1.5 2xl:text-[12px] ${
           </div>
         </div>
 
-     
-       {/* Separate SearchBar component */}
-{searchOpen && (
-  <div className="border-t border-gold/20 bg-maroon-800/95 px-5 py-4 backdrop-blur-md sm:px-8 lg:px-12">
-    <SearchBar onClose={() => setSearchOpen(false)} />
-  </div>
-)}
+        {/* Separate SearchBar component */}
+        {searchOpen && (
+          <div className="border-t border-gold/20 bg-maroon-800/95 px-5 py-4 backdrop-blur-md sm:px-8 lg:px-12">
+            <SearchBar onClose={() => setSearchOpen(false)} />
+          </div>
+        )}
       </header>
 
       {/* Mobile navigation drawer */}

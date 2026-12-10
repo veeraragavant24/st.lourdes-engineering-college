@@ -115,7 +115,7 @@ export default function Principal() {
           align-items: center;
           gap: 45px;
           min-height: 440px;
-          padding: 120px 7% 20px;
+  padding: 120px max(12%, calc((100% - 1100px) / 2)) 20px;
           
           color: #fff;
           background:
@@ -167,6 +167,9 @@ export default function Principal() {
             0 0 12px rgba(255, 232, 163, 0.55),
             0 0 25px rgba(212, 175, 90, 0.18);
         }
+            .principal-photo-frame {
+  justify-self: start;   /* was center */
+}
 
         .principal-photo {
           display: block;
@@ -288,21 +291,21 @@ export default function Principal() {
 
         /* MAIN CONTENT */
 
-        .principal-content {
-          padding: 48px 6% 55px;
-          background:
-            radial-gradient(
-              ellipse at top right,
-              rgba(212, 175, 90, 0.08),
-              transparent 55%
-            ),
-            var(--cream);
-        }
+      .principal-content {
+  padding: 48px 12% 55px;   /* was 6% left and right */
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(212, 175, 90, 0.08),
+      transparent 55%
+    ),
+    var(--cream);
+}
 
-        .principal-section {
-          max-width: 1350px;
-          margin: 0 auto 45px;
-        }
+.principal-section {
+  max-width: 1100px;        /* was 1350px */
+  margin: 0 auto 45px;
+}
 
         .principal-section:last-child {
           margin-bottom: 0;
@@ -518,12 +521,12 @@ export default function Principal() {
 
         /* LARGE SCREENS */
 
-        @media (min-width: 1500px) {
-          .principal-hero {
-            padding-right: max(7%, calc((100% - 1250px) / 2));
-            padding-left: max(7%, calc((100% - 1250px) / 2));
-          }
-        }
+       @media (min-width: 1500px) {
+  .principal-hero {
+    padding-right: max(12%, calc((100% - 1100px) / 2));
+    padding-left: max(12%, calc((100% - 1100px) / 2));
+  }
+}
 
         /* TABLET */
 
@@ -694,6 +697,11 @@ export default function Principal() {
     padding-top: 110px;
   }
 }
+  @media (max-width: 900px) {
+  .principal-content {
+    padding: 40px 7% 45px;
+  }
+}
 
 @media (max-width: 600px) {
   .principal-hero {
@@ -733,13 +741,7 @@ export default function Principal() {
              Academic Leadership · Research · Innovation
           </p>
 
-          <p className="principal-role">
-            {principal.role}
-          </p>
-
-          <p className="principal-college">
-            {principal.college}
-          </p>
+       
 
           <blockquote className="principal-quote">
             “Education is not just about knowledge, but about

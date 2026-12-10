@@ -610,7 +610,7 @@ function AcademicsStyles() {
         justify-content: center;
         gap: 10px;
         padding: 11px 17px;
-        background: #fff;
+background: linear-gradient(135deg, #E6C770 0%, #D4AF5A 50%, #B8903A 100%);
         border: 1px solid var(--academic-gold);
         border-radius: 5px;
         color: var(--academic-maroon);
@@ -1624,17 +1624,11 @@ function CourseCard({ course, index }: CourseCardProps) {
                 to={`/academics?programme=${encodeURIComponent(course.title)}`}
                 className="academics-programme-button"
               >
-                Our Programme
+                Explore Programme
                 <ArrowRight aria-hidden="true" />
               </Link>
 
-              <Link
-  to="/contact#contact-section"
-  className="academics-apply-button"
->
-  Apply for Admission
-  <ArrowRight aria-hidden="true" />
-</Link>
+
             </div>
           </div>
         </div>

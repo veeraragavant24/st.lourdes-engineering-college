@@ -265,12 +265,13 @@ export default function GrievanceCommittee() {
         }
 
         /* ---------- LAYOUT ---------- */
-        .grc-layout {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) 255px;
-          align-items: stretch;
-          gap: 16px;
-        }
+       .grc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}
 
         .grc-member-grid {
           display: grid;
@@ -720,27 +721,7 @@ export default function GrievanceCommittee() {
               ))}
             </div>
 
-            <aside className="grc-concern">
-              <div className="grc-concern-icon" aria-hidden="true">
-                <MessageCircle size={32} />
-                <MessageCircle size={24} />
-              </div>
-
-              <h2>Have a concern?</h2>
-
-              <div className="grc-concern-rule" />
-
-              <p>
-                Students can raise concerns through the appropriate college
-                channels. All grievances are handled with fairness and
-                confidentiality.
-              </p>
-
-              <Link to="/contact" className="grc-contact-link">
-                Contact the Committee
-                <ArrowRight size={14} />
-              </Link>
-            </aside>
+           
           </div>
         </div>
       </section>

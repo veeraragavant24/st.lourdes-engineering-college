@@ -760,26 +760,25 @@ function DepartmentStyles() {
         padding-top: 30px;
       }
 
-      .dept-featured {
-        display: grid;
-        grid-template-columns: .95fr 1.05fr;
-        min-height: 300px;
-        overflow: hidden;
-        border: 1px solid var(--dept-gold-dark);
-        border-radius: 18px;
-        background: #fff;
-        box-shadow: 0 8px 25px rgba(74,16,34,.06);
-      }
+    .dept-featured {
+  display: block;
+  min-height: auto;
+  overflow: hidden;
+  border: 1px solid var(--dept-gold-dark);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(74,16,34,.06);
+}
 
       .dept-featured-copy {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: 35px 32px;
-        background: linear-gradient(140deg, #77152F, var(--dept-maroon-dark));
-        color: #fff;
-      }
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 6%;
+  background: linear-gradient(140deg, #77152F, var(--dept-maroon-dark));
+  color: #fff;
+}
 
       .dept-featured-label {
         display: inline-flex;
@@ -802,11 +801,13 @@ function DepartmentStyles() {
         line-height: 1.15;
       }
 .dept-featured-copy p {
+  max-width: 820px;          /* keeps the line length comfortable */
   margin: 0 0 22px;
+  padding-right: 40px;       /* space on the right side */
   color: rgba(255,255,255,.90);
   font-size: 15px;
   line-height: 1.9;
-    text-align: justify;
+  text-align: justify;
 }
 
       .dept-featured-image {
@@ -1099,8 +1100,8 @@ function DepartmentStyles() {
         }
 
         .dept-featured-copy {
-          padding: 27px 23px;
-        }
+  padding: 30px 26px;
+}
 
         .dept-panel,
         .dept-lower-panel {
@@ -1273,15 +1274,11 @@ function DepartmentStyles() {
           font-size: 23px;
         }
 
-        .dept-featured-copy p {
-          font-size: 11px;
-        }
+      .dept-featured-copy p {
+  padding-right: 0;
+}
 
-        .dept-featured-image,
-        .dept-featured-image img {
-          min-height: 215px;
-          height: 215px;
-        }
+        
 
         .dept-details-section {
           padding-top: 18px;
@@ -1661,13 +1658,7 @@ export default function Departments() {
 </a>
               </div>
 
-              <div className="dept-featured-image">
-                <img
-                  src={featured.image}
-                  alt={`${featured.name} academic programme`}
-                  loading="lazy"
-                />
-              </div>
+              
 
             </div>
           </Reveal>

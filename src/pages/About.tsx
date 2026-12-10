@@ -493,6 +493,7 @@ const aboutCss = `
 .ab-text-tight {
   text-align: justify;
 }
+  
 `;
 
 export default function About() {
