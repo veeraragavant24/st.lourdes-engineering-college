@@ -20,29 +20,29 @@ const sections = [
 ];
 
 const grievanceMembers = [
-  ["1", "Dr. B.R. RAMESH BAPU", "Principal", "CHAIR PERSON"],
-  ["2", "Mrs. SUVARNAVANI V", "Associate Professor", "HEAD OF COMMITTEE"],
+  ["1", "Dr. B.R. RAMESH BAPU", "PRINCIPAL", "CHAIR PERSON"],
+  ["2", "Mrs. SUVARNAVANI V", "ASSISTANT PROFESSOR", "HEAD OF COMMITTEE"],
   ["3", "Mr. PAUL BARNABAS C", "TAMILNADU CONSUMER PROTECTION ORGANIZATION", "MEMBER"],
   ["4", "Dr. PANNEERSELVAM TD", "MADRAS HIGHCOURT LAWYER", "MEMBER"],
-  ["5", "Mr. SIVAMURUGAN J", "HEAD OF THE DEPARTMENT", "MEMBER"],
+  ["5", "Dr. SIVAMURUGAN J", "ASSOCIATE PROFESSOR", "MEMBER"],
 ];
 
 const antiRaggingCommittee = [
-  ["1", "Dr. B.R. RAMESH BAPU", "Principal", "CHAIR PERSON", "PRINCIPAL448 @GMAIL.COM"],
-  ["2", "Mr. CHARLES C", "Police Department", "CONVENOR", "CONTACTUS.MIET1243@GMAIL.COM"],
-  ["3", "Mr. SUNDARAMOORTHY S", "Revenue/Taluk/Civil/Officers", "MEMBER", "CONTACTUS.MIET1243@GMAIL.COM"],
-  ["4", "Mr. JOSEPH EMMANUEL S", "Official of NGO", "MEMBER", "JOSEPHEMMANUEL@GMAIL.COM"],
-  ["5", "Mr. MURUGA R", "Representatives of parents", "MEMBER", "MURUGANDINESH25@GMAIL.COM"],
-  ["6", "Ms. VYANNI SHINEY STEPHY G", "Representatives of Students", "MEMBER", "SHINEYGGREGORY474@GMAIL.COM"],
-  ["7", "Mr. RAJENDRAN D", "Representatives Non-Teaching", "MEMBER", "CONTACTUS1243.MIET@GMAIL.COM"],
+  ["1", "Dr. B.R. RAMESH BAPU", "PRINCIPAL", "CHAIR PERSON", "principal440@gmail.com"],
+  ["2", "Mr. CHARLES C", "Police Department", "CONVENOR", "contactus.miet1243@gmail.com"],
+  ["3", "Mr. SUNDARAMOORTHY S", "Revenue/Taluk/Civil/Officers", "MEMBER", "contactus.miet1243@gmail.com"],
+  ["4", "Mr. JOSEPH EMMANUEL S", "Official of NGO", "MEMBER", "josephemmanuel@gmail.com"],
+  ["5", "Mr. MURUGA R", "Representatives of parents", "MEMBER", "murugandinesh25@gmail.com"],
+  ["6", "Ms. VYANNI SHINEY STEPHY G", "Representatives of Students", "MEMBER", "shineyggregory474@gmail.com"],
+  ["7", "Mr. RAJENDRAN D", "Representatives Non-Teaching", "MEMBER", "contactus1243.miet@gmail.com"],
 ];
 
 const antiRaggingSquad = [
-  ["1", "Dr. B.R. RAMESH BAPU", "PRINCIPAL", "CHAIR PERSON", "9444803122", "PRINCIPAL448@GMAIL.COM"],
-  ["2", "Mr. SIVAMURUGAN J", "HOD CSE", "CONVENOR", "9840375699", "jpsiva715@gmail.com"],
+  ["1", "Dr. B.R. RAMESH BAPU", "PRINCIPAL", "CHAIR PERSON", "9444803122", "principal440@gmail.com"],
+  ["2", "Dr. SIVAMURUGAN J", "ASSOCIATE PROFESSOR", "CONVENOR", "9840375699", "jpsiva715@gmail.com"],
   ["3", "Mrs.R.RAMYA", "Assistant Professor", "CO-CONVENOR", "9787622867", "ramyar.aids@slec.edu.in"],
-  ["4", "Mr. Maria Lenin Prathap J", "Assistant Professor", "MEMBER", "8056002675", "MARIALENINPRATHAP@GMAIL.COM"],
-  ["5", "Mrs. Karthiga C", "Assistant Professor", "MEMBER", "7871612849", "Karthigaece.miet@gmail.com"],
+  ["4", "Mr. MARIA LENIN PRATHAP J", "Assistant Professor", "MEMBER", "8056002675","marialeninprathap@gmail.com"],
+  ["5", "Mrs. KARTHIGA C", "Assistant Professor", "MEMBER", "7871612849", "Karthigaece.miet@gmail.com"],
   ["6", "Dr.S.RAJA", "Assistant Professor", "MEMBER", "9042334209,", "akilan.agil@gmail.com"],
   ["7", "Mr.SIVAKUMAR A", "Assistant Professor", "MEMBER", "9962113571", "a.sivakumar.d.c.tech@gmail.com"],
 ];
@@ -50,7 +50,7 @@ const antiRaggingSquad = [
 const iccMembers = [
   ["1", "Mr. J. Sivamurugan", "Chair Person", "Senior Faculty Member", "Asso Prof", "9840375699", "jpsiva715@gmail.com"],
   ["2", "Mr. John S Kumar", "Member", "Asst Prof", "Asst Prof", "9003099110", "Premilakumar2009@gmail.com"],
-  ["3", "Mrs. V. Suvarnavani", "Member", "Asst Prof", "Asst Prof", "8608247884", "SUVARNA VANI.ECE@MIETCHENNAI.IN"],
+  ["3", "Mrs. V. Suvarnavani", "Member", "Asst Prof", "Asst Prof", "8608247884", "suvvarnavani@gmail.com"],
   ["4", "Mr. D. Sekar", "Member", "Senior Lab Assistant", "Non-Teaching", "9498053180", "sekard1423@gmail.com"],
   ["5", "Mr. D. Rajenthiran", "Member", "Senior Lab Assistant", "Non-Teaching", "9566138059", "rajudraikannu@gmail.com"],
   ["6", "Ms. T. Banumathi", "Member", "Student", "Student", "9176202410", "ashokashokraja303@gmail.com"],
@@ -60,8 +60,8 @@ const iccMembers = [
 
 const scstMembers = [
   ["1", "Mrs. V. Suvarnavani", "Assistant Professor", "Chairman", "8608247884"],
-  ["2", "Mr. J. Sivamurugan", "Associate Professor", "Member", "9840375699"],
-  ["3", "Mr. John S Kumar", "Associate Professor", "Member", "9003099110"],
+  ["2", "Dr. J. Sivamurugan", "Associate Professor", "Member", "9840375699"],
+  ["3", "Mr. John S Kumar", "Assistant Professor", "Member", "9003099110"],
   ["4", "Mrs. V. Ezhilarasi", "Assistant Professor", "Member", "9626470522"],
   ["5", "Mr. S. Nagendrapramoth", "Assistant Professor", "Member", "8940012909"],
   ["6", "Mr. V.Suresh", "Administrative Officer", "Member", "9551749355"],

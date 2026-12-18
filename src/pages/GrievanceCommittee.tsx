@@ -13,7 +13,7 @@ import {
 const members = [
   { name: 'Dr. B. R. Ramesh Bapu.', role: 'Principal', position: 'Convenor', featured: true },
   { name: 'Dr. J. Sivamurugan', role: 'HoD / CSE', position: 'Co-ordinator' },
-  { name: 'Mr. Nagendra Pramoths', role: 'Assistant Professor', position: 'Member' },
+  { name: 'Mr.S. Nagendrapramoth', role: 'Assistant Professor', position: 'Member' },
   { name: 'Mr.J.Maria Lenin Prathap', role: 'HoD / S&H', position: 'Member' },
   { name: 'Dr.S.Raja', role: 'Assistant Professor', position: 'Member' },
   { name: 'Mr.M.John S Kumar', role: 'HoD / Cyber Security', position: 'Member' },
