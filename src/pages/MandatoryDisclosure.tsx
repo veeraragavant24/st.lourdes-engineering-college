@@ -20,7 +20,7 @@ const sections = [
 ];
 
 const grievanceMembers = [
-  ["1", "Dr. SURESH MOHAN KUMAR P", "Principal", "CHAIR PERSON"],
+  ["1", "Dr. B.R. RAMESH BAPU", "Principal", "CHAIR PERSON"],
   ["2", "Mrs. SUVARNAVANI V", "Associate Professor", "HEAD OF COMMITTEE"],
   ["3", "Mr. PAUL BARNABAS C", "TAMILNADU CONSUMER PROTECTION ORGANIZATION", "MEMBER"],
   ["4", "Dr. PANNEERSELVAM TD", "MADRAS HIGHCOURT LAWYER", "MEMBER"],
@@ -28,7 +28,7 @@ const grievanceMembers = [
 ];
 
 const antiRaggingCommittee = [
-  ["1", "Dr. SURESH MOHAN KUMAR P", "Principal", "CHAIR PERSON", "PRINCIPAL448 @GMAIL.COM"],
+  ["1", "Dr. B.R. RAMESH BAPU", "Principal", "CHAIR PERSON", "PRINCIPAL448 @GMAIL.COM"],
   ["2", "Mr. CHARLES C", "Police Department", "CONVENOR", "CONTACTUS.MIET1243@GMAIL.COM"],
   ["3", "Mr. SUNDARAMOORTHY S", "Revenue/Taluk/Civil/Officers", "MEMBER", "CONTACTUS.MIET1243@GMAIL.COM"],
   ["4", "Mr. JOSEPH EMMANUEL S", "Official of NGO", "MEMBER", "JOSEPHEMMANUEL@GMAIL.COM"],
@@ -38,13 +38,13 @@ const antiRaggingCommittee = [
 ];
 
 const antiRaggingSquad = [
-  ["1", "Dr. SURESH MOHAN KUMAR P", "PRINCIPAL", "CHAIR PERSON", "9444803122", "PRINCIPAL448@GMAIL.COM"],
+  ["1", "Dr. B.R. RAMESH BAPU", "PRINCIPAL", "CHAIR PERSON", "9444803122", "PRINCIPAL448@GMAIL.COM"],
   ["2", "Mr. SIVAMURUGAN J", "HOD CSE", "CONVENOR", "9840375699", "jpsiva715@gmail.com"],
-  ["3", "Mr. VIDHYA K", "HOD AI&DS", "CO-CONVENOR", "9597530454", "DASARADHANDK@GMAIL.COM"],
+  ["3", "Mrs.R.RAMYA", "Assistant Professor", "CO-CONVENOR", "9787622867", "ramyar.aids@slec.edu.in"],
   ["4", "Mr. Maria Lenin Prathap J", "Assistant Professor", "MEMBER", "8056002675", "MARIALENINPRATHAP@GMAIL.COM"],
   ["5", "Mrs. Karthiga C", "Assistant Professor", "MEMBER", "7871612849", "Karthigaece.miet@gmail.com"],
-  ["6", "Mr. Mohammed Yusuf Ansari P", "Assistant Professor", "MEMBER", "9952773854", "YUSUFANSARI2410@GMAIL.COM"],
-  ["7", "Mr. Rajendran D", "Assistant Professor", "MEMBER", "9043922537", "contactus.miet1243@gmail.com"],
+  ["6", "Dr.S.RAJA", "Assistant Professor", "MEMBER", "9042334209,", "akilan.agil@gmail.com"],
+  ["7", "Mr.SIVAKUMAR A", "Assistant Professor", "MEMBER", "9962113571", "a.sivakumar.d.c.tech@gmail.com"],
 ];
 
 const iccMembers = [
@@ -59,12 +59,12 @@ const iccMembers = [
 ];
 
 const scstMembers = [
-  ["1", "Dr. P. Suresh Mohan Kumar", "Principal", "Chairman", "9444803122"],
+  ["1", "Mrs. V. Suvarnavani", "Assistant Professor", "Chairman", "8608247884"],
   ["2", "Mr. J. Sivamurugan", "Associate Professor", "Member", "9840375699"],
   ["3", "Mr. John S Kumar", "Associate Professor", "Member", "9003099110"],
-  ["4", "Mrs. R Ramya", "Assistant Professor", "Member", "9787622867"],
-  ["5", "Mr. Stefan Juan Weston", "Assistant Professor", "Member", "8220763025"],
-  ["6", "Mrs. M. Chandraprabha", "Assistant Professor", "Member", "9551036177"],
+  ["4", "Mrs. V. Ezhilarasi", "Assistant Professor", "Member", "9626470522"],
+  ["5", "Mr. S. Nagendrapramoth", "Assistant Professor", "Member", "8940012909"],
+  ["6", "Mr. V.Suresh", "Administrative Officer", "Member", "9551749355"],
 ];
 
 const orgTree: OrgNode = {
@@ -171,7 +171,7 @@ function InstitutionDetails() {
     ["Website of the Organization", "www.slec.edu.in"],
   ];
   const principalRows = [
-    ["Name of Principal", "Dr. P. Suresh Mohan Kumar"],
+    ["Name of Principal", "Dr. B.R. RAMESH BAPU."],
     ["Exact Designation", "Principal"],
     ["Phone number with STD code", "044-24780711 / +91-9444803122"],
     ["FAX number with STD code", ""],
