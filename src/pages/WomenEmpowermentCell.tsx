@@ -69,7 +69,7 @@ const committeeMembers: CommitteeMember[] = [
   },
    {
     id: 8,
-    name: "Mrs.K.Sharmiladevi",
+    name: "Mr.K.Sharmiladevi",
     designation: "Asst. Professor",
     department: "CSE",
     position: "Member",
